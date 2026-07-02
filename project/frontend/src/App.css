@@ -1,0 +1,141 @@
+/* ---- Theme tokens ---- */
+:root {
+  --brand: #4f46e5;        /* indigo */
+  --brand-dark: #4338ca;
+  --accent: #14b8a6;       /* teal focus ring */
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --border: #e4e7f2;
+  --text: #20242e;
+  --muted: #5c6270;
+}
+
+/* ---- Reset and base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1 { font-size: 2rem; color: var(--brand); }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ---- Links ---- */
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button:focus, a:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- Header ---- */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+header h1 {
+  margin: 0;
+  padding: 1rem 1.5rem 0;
+}
+header nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+}
+
+/* ---- Buttons ---- */
+button {
+  font: inherit;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+button:hover { border-color: var(--brand); }
+
+/* ---- Forms ---- */
+form { max-width: 420px; }
+form label {
+  display: block;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+form input,
+form textarea,
+form select {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  background: var(--surface);
+}
+form textarea { min-height: 6rem; resize: vertical; }
+form button { margin-top: 0.25rem; }
+
+/* ---- Vote controls ---- */
+.vote-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.vote-buttons button[aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+/* ---- Review cards ---- */
+.note-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.note-card {
+  background: var(--surface);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(20, 24, 40, 0.06);
+}
+.note-card h2 { margin-top: 0; }
+
+/* ---- Footer ---- */
+footer {
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* ---- Larger screens ---- */
+@media (min-width: 768px) {
+  .note-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .note-card { flex: 1 1 300px; }
+
+  header nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
